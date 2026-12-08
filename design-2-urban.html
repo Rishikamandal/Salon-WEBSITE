@@ -11,11 +11,14 @@
   <script src="salon-config.js"></script>
   <style>
     :root {
-      --ink: #1b1b1b;
-      --muted: #717171;
+      --ink: #1b1917;
+      --muted: #6c665f;
       --paper: #ffffff;
-      --soft: #f7f6f3;
-      --border: #e8e6e1;
+      --soft: #faf7f2;
+      --border: #e8e2d9;
+      --accent: #c2593f;
+      --accent-soft: #fdf0ec;
+      --gold: #c89d54;
       --wa: #16a34a;
     }
 
@@ -164,11 +167,83 @@
       100% { transform: scale(1.07); }
     }
 
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 40px;
+      align-items: center;
+      padding: 40px 0;
+    }
+
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 700px;
-      padding: 48px 0;
+      max-width: 680px;
+      padding: 12px 0;
+    }
+
+    .hero-glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      color: var(--ink);
+      padding: 28px 26px;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-glass-card .card-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-glass-card h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.32rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-glass-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-mini-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .hero-mini-box span {
+      display: block;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .hero-mini-box strong {
+      font-size: 0.92rem;
+      color: var(--ink);
     }
 
     .hero-meta {
@@ -478,7 +553,7 @@
       transition: all 0.2s ease;
     }
 
-    .menu-tab.active, .menu-tab:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .menu-tab.active, .menu-tab:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
     .menu-list-grid {
       display: grid;
@@ -488,8 +563,11 @@
     }
 
     .menu-row {
+      position: relative;
       background: var(--soft);
       border: 1px solid var(--border);
+      border-top: 3px solid transparent;
+      border-radius: 14px;
       padding: 20px 18px;
       display: flex;
       flex-direction: column;
@@ -499,15 +577,25 @@
     }
 
     .menu-row:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       background: #ffffff;
-      border-color: var(--ink);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.07);
+      border-color: var(--border);
+      border-top-color: var(--accent);
+      box-shadow: 0 18px 36px rgba(27, 25, 23, 0.08);
     }
 
-    .menu-row h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 5px; }
+    .menu-row h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 5px; }
     .menu-row p { font-size: 0.79rem; color: var(--muted); line-height: 1.5; }
-    .menu-row .duration { font-size: 0.73rem; color: #888; margin-top: 6px; display: block; font-weight: 500; }
+    .menu-row .duration {
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 8px;
+      display: inline-block;
+      font-weight: 600;
+    }
 
     .menu-book-btn {
       display: inline-flex;
@@ -567,6 +655,37 @@
       font-weight: 600;
       letter-spacing: 0.04em;
     }
+
+    /* Light Mode Reviews Strip */
+    .reviews-light {
+      padding: 76px 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+
+    .reviews-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 34px;
+    }
+
+    .rev-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .rev-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(27, 25, 23, 0.06);
+    }
+
+    .rev-card .stars { color: #d97706; margin-bottom: 10px; font-size: 0.88rem; }
+    .rev-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+    .rev-card strong { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); }
 
     /* Reviews + Booking Split */
     .visit-band {
@@ -732,7 +851,7 @@
 
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .photo-cards, .visit-flex, .footer-cols, .about-grid { grid-template-columns: 1fr; }
+      .hero-grid, .photo-cards, .visit-flex, .footer-cols, .about-grid, .reviews-3 { grid-template-columns: 1fr; }
       .gallery-4, .menu-list-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -792,7 +911,7 @@
   <!-- Hero Banner -->
   <section class="hero-banner">
     <div class="hero-bg-img"></div>
-    <div class="container">
+    <div class="container hero-grid">
       <div class="hero-content">
         <span class="hero-meta">★ 4.9 Rated (2.1K+ Reviews) · Bhayli, Vadodara</span>
         <h1>It Doesn't Matter If Your Life Is Perfect as Long as Your Hair Is.</h1>
@@ -803,6 +922,33 @@
           <a data-wa-link href="#" class="btn-hero btn-hero-wa">Book Appointment on WhatsApp</a>
           <a data-call-link href="tel:+919876543210" class="btn-hero btn-hero-ghost">Call Now · <span data-phone-text>+91 98765 43210</span></a>
         </div>
+      </div>
+
+      <div class="hero-glass-card">
+        <span class="card-kicker">Instant Booking</span>
+        <h3>Cut Master Salon Unisex</h3>
+        <p>Walk in or reserve your chair in seconds — replies within minutes on WhatsApp.</p>
+        <div class="hero-mini-stats">
+          <div class="hero-mini-box">
+            <span>Google Rating</span>
+            <strong>4.9 ★ (2.1K+)</strong>
+          </div>
+          <div class="hero-mini-box">
+            <span>Open Daily</span>
+            <strong>Till 10:30 PM</strong>
+          </div>
+          <div class="hero-mini-box">
+            <span>Location</span>
+            <strong>SWC Hub, Bhayli</strong>
+          </div>
+          <div class="hero-mini-box">
+            <span>Services</span>
+            <strong>Men, Women &amp; Kids</strong>
+          </div>
+        </div>
+        <a data-wa-link href="#" class="btn-hero btn-hero-wa" style="width:100%; justify-content:center; border-radius:10px;">
+          Chat &amp; Book on WhatsApp →
+        </a>
       </div>
     </div>
   </section>
@@ -1049,6 +1195,33 @@
         <div class="g-tile">
           <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Sharp Beard Grooming" />
           <div class="g-cap">Precision Beard Craft</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Reviews -->
+  <section id="reviews" class="reviews-light">
+    <div class="container reveal">
+      <div style="text-align:center;">
+        <span class="eyebrow" style="color:var(--accent);">4.9 ★ Across 2,100+ Google Reviews</span>
+        <h2 style="font-size:clamp(1.9rem, 3.5vw, 2.7rem);">Loved by Vadodara</h2>
+      </div>
+      <div class="reviews-3">
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p>"Best unisex salon in Bhayli! Super clean ambience, attentive stylists, and my haircut &amp; beard trim came out razor-sharp."</p>
+          <strong>Aarav Patel · Google Review</strong>
+        </div>
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p>"Got hair colouring and keratin treatment done here. My hair feels unbelievably soft and shiny. Worth every visit!"</p>
+          <strong>Priya Shah · Google Review</strong>
+        </div>
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p>"Open till 10:30 PM which is a lifesaver after office hours. Quick WhatsApp booking and zero waiting time."</p>
+          <strong>Rohan Mehta · Google Review</strong>
         </div>
       </div>
     </div>
