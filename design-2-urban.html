@@ -11,14 +11,14 @@
   <script src="salon-config.js"></script>
   <style>
     :root {
-      --ink: #1b1917;
-      --muted: #6c665f;
+      --ink: #191617;
+      --muted: #686164;
       --paper: #ffffff;
-      --soft: #faf7f2;
-      --border: #e8e2d9;
-      --accent: #c2593f;
-      --accent-soft: #fdf0ec;
-      --gold: #c89d54;
+      --soft: #faf7f5;
+      --border: #ebe4e6;
+      --accent: #8c2f48;
+      --accent-soft: #f9eef1;
+      --gold: #c9a461;
       --wa: #16a34a;
     }
 
@@ -55,11 +55,12 @@
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Minimal Top Header */
+    /* Sleek Dark Header */
     header {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(14, 12, 13, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -81,23 +82,24 @@
     .brand {
       font-family: 'Libre Baskerville', serif;
       font-size: 1.15rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       font-weight: 700;
+      color: #ffffff;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 26px;
-      font-size: 0.76rem;
-      letter-spacing: 0.12em;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.82);
       font-weight: 600;
     }
 
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover { color: var(--gold); }
 
     .nav-ctas { display: flex; align-items: center; gap: 10px; }
 
@@ -115,14 +117,14 @@
     }
 
     .btn-call-outline {
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      background: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .btn-call-outline:hover {
-      background: var(--ink);
-      color: #fff;
+      background: #ffffff;
+      color: var(--ink);
       transform: translateY(-2px);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
     }
@@ -276,15 +278,15 @@
       line-height: 1.65;
     }
 
-    /* Light Mode Marquee */
+    /* Sleek Dark Marquee Bar */
     .light-marquee {
-      background: var(--soft);
-      color: var(--ink);
+      background: #0f0d0e;
+      color: #f7f3ee;
       padding: 13px 0;
       overflow: hidden;
       white-space: nowrap;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .light-marquee-track {
@@ -889,7 +891,7 @@
         <a href="#menu">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#visit">Visit</a>
-        <a href="design-1-luxury.html" style="color: var(--ink);">← Design 1</a>
+        <a href="design-1-luxury.html" style="color: var(--gold);">← Design 1</a>
       </nav>
 
       <div class="nav-ctas">
