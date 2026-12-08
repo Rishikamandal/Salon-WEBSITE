@@ -13,6 +13,8 @@ window.SALON_CONFIG = {
     "34, 35 Ground Floor, SWC Hub, Vasna - Bhayli Main Rd, opp. Rajpath Complex, Bhayli, Vadodara, Gujarat 391410",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=CUT+MASTER+SALON+UNISEX+SWC+Hub+Vasna+Bhayli+Main+Rd+Vadodara+Gujarat+391410",
+  instagramUrl: "https://www.instagram.com/cutmastersalonunisex/",
+  facebookUrl: "https://www.facebook.com/",
   // Replace with your actual 10-digit Indian mobile number (with country code 91, no + or spaces for WhatsApp)
   whatsappNumber: "919876543210",
   // Replace with your display & tel: phone number
@@ -47,6 +49,16 @@ window.applySalonConfig = function () {
   });
   document.querySelectorAll("[data-maps-link]").forEach((el) => {
     el.setAttribute("href", cfg.mapsUrl);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
+  });
+  document.querySelectorAll("[data-ig-link]").forEach((el) => {
+    el.setAttribute("href", cfg.instagramUrl);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
+  });
+  document.querySelectorAll("[data-fb-link]").forEach((el) => {
+    el.setAttribute("href", cfg.facebookUrl);
     el.setAttribute("target", "_blank");
     el.setAttribute("rel", "noopener noreferrer");
   });
