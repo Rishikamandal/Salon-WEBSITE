@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cut Master Salon Unisex — Choose Your Website Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #0e0d0b;
+      color: #f8f5ef;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; width: 100%; }
+    .head { text-align: center; margin-bottom: 40px; }
+    .head span {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f0d78c;
+      margin-bottom: 10px;
+    }
+    .head h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      margin-bottom: 10px;
+    }
+    .head p { color: #a89f91; font-size: 0.96rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: transform 0.25s ease;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card-dark {
+      background: linear-gradient(155deg, #1a1712, #0d0c0a);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f8f5ef;
+    }
+    .card-light {
+      background: #fbf8f3;
+      border: 1px solid #e6dfd5;
+      color: #1c1917;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .card-dark .badge { background: rgba(212, 175, 55, 0.18); color: #f0d78c; }
+    .card-light .badge { background: #fdf0ec; color: #c2593f; }
+    .card h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; opacity: 0.82; line-height: 1.6; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .cta-gold { background: #d4af37; color: #120f08; }
+    .cta-terra { background: #c2593f; color: #ffffff; }
+    .note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.84rem;
+      color: #a89f91;
+    }
+    code {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #f0d78c;
+    }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span>Cut Master Salon Unisex · Vadodara</span>
+      <h1>2 Static Website Designs Ready</h1>
+      <p>Both layouts include WhatsApp booking CTAs, Call Now buttons, all 8 salon services, and your Bhayli address.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card card-dark">
+        <div>
+          <span class="badge">Design 1 · Chérie Editorial</span>
+          <h2>Full-Bleed Luxury Hero</h2>
+          <p>Transparent top nav over full-bleed salon photography, centered serif headline, 3-column Contact/Hours/Location strip, minimalist icon tabs, and WhatsApp + Call CTAs.</p>
+        </div>
+        <a href="design-1-luxury.html" class="cta cta-gold">Preview Design 1 →</a>
+      </div>
+
+      <div class="card card-light">
+        <div>
+          <span class="badge">Design 2 · Hair Studio Menu</span>
+          <h2>Clean Editorial Menu</h2>
+          <p>Full-bleed salon hero with crisp white CTA, uppercase category tabs (Haircut, Beard &amp; Shave, Colour, Treatment), 2-column service menu, and WhatsApp + Call CTAs.</p>
+        </div>
+        <a href="design-2-urban.html" class="cta cta-terra">Preview Design 2 →</a>
+      </div>
+    </div>
+
+    <p class="note">
+      Tip: Update your real phone &amp; WhatsApp number once in <code>salon-config.js</code> and both designs update automatically.
+    </p>
+  </div>
+</body>
+</html>
