@@ -60,7 +60,7 @@
     /* Full-Bleed Animated Hero */
     .hero-wrap {
       position: relative;
-      min-height: calc(100vh - 92px);
+      min-height: calc(100vh - 48px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -811,12 +811,29 @@
     }
 
     @media (max-width: 600px) {
+      .container { padding: 0 18px; }
+      header { padding: 16px 0; }
+      .brand-logo { font-size: 1.18rem; letter-spacing: 0.16em; }
+      .nav-actions { gap: 6px; }
+      .nav-pill { padding: 7px 11px; font-size: 0.64rem; letter-spacing: 0.08em; }
+      .hero-wrap { min-height: auto; }
+      .hero-center { padding: 36px 4px 28px; }
+      .hero-rating { font-size: 0.62rem; letter-spacing: 0.12em; padding: 6px 12px; }
+      .hero-center h1 { font-size: 2.15rem; }
+      .hero-sub { font-size: 0.88rem; }
+      .hero-buttons { flex-direction: column; width: 100%; gap: 10px; }
+      .btn-editorial { width: 100%; padding: 14px 18px; }
+      .story-section, .why-section, .menu-section, .gallery-section, .reviews-section, .booking-section { padding: 54px 0; }
+      .booking-box { padding: 24px 18px; }
       .gallery-grid, .menu-grid, .why-grid { grid-template-columns: 1fr; }
       .story-images { grid-template-columns: 1fr; }
+      .story-img-main { height: 300px; }
       .story-img-sub { display: none; }
-      .floating-bar { left: 14px; right: 14px; bottom: 14px; }
-      .float-btn { flex: 1; justify-content: center; max-width: none; padding: 7px 16px 7px 7px; gap: 10px; }
-      .float-text { opacity: 1; transform: none; }
+      .floating-bar { left: 10px; right: 10px; bottom: 10px; gap: 6px; padding: 6px; }
+      .float-btn { flex: 1; justify-content: center; padding: 6px 10px 6px 6px; gap: 8px; }
+      .float-icon { width: 32px; height: 32px; }
+      .float-title { font-size: 0.76rem; }
+      .float-sub { font-size: 0.58rem; }
     }
   </style>
 </head>
