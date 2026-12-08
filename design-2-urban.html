@@ -147,8 +147,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(16, 16, 18, 0.82) 0%, rgba(16, 16, 18, 0.48) 58%, rgba(16, 16, 18, 0.24) 100%),
-        url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+        linear-gradient(90deg, rgba(16, 16, 18, 0.84) 0%, rgba(16, 16, 18, 0.52) 58%, rgba(16, 16, 18, 0.28) 100%),
+        url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
       animation: heroZoom 20s ease-in-out infinite alternate;
       z-index: 0;
     }
@@ -203,6 +203,126 @@
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.65);
       backdrop-filter: blur(6px);
+    }
+
+    /* About Us & Why Us Sections */
+    .about-section {
+      padding: 84px 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .about-photo {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 14px 20px;
+    }
+
+    .about-badge strong {
+      display: block;
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.45rem;
+    }
+
+    .about-badge span {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .about-copy h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .about-copy p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.75;
+    }
+
+    .why-section {
+      padding: 76px 0;
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .why-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    .why-head h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      margin-bottom: 8px;
+    }
+
+    .why-head p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .why-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 26px 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .why-num {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.35rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .why-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .why-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
     }
 
     /* Signature Highlights Photo Strip */
@@ -566,12 +686,12 @@
 
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .photo-cards, .visit-flex, .footer-cols { grid-template-columns: 1fr; }
-      .gallery-4, .menu-list-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-cards, .visit-flex, .footer-cols, .about-grid { grid-template-columns: 1fr; }
+      .gallery-4, .menu-list-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 600px) {
-      .gallery-4, .menu-list-grid { grid-template-columns: 1fr; }
+      .gallery-4, .menu-list-grid, .why-grid { grid-template-columns: 1fr; }
       .floating-cta { left: 14px; right: 14px; bottom: 14px; }
       .floating-cta .float-pill { flex: 1; justify-content: center; max-width: none; padding: 7px 16px 7px 7px; gap: 10px; }
       .floating-cta .float-pill-text { opacity: 1; transform: none; }
@@ -584,8 +704,9 @@
       <a href="#" class="brand">Cut Master</a>
 
       <nav class="nav-links">
-        <a href="#featured">Signature</a>
-        <a href="#menu">Service Menu</a>
+        <a href="#about">About Us</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#menu">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#visit">Visit</a>
         <a href="design-1-luxury.html" style="color: var(--ink);">← Design 1</a>
@@ -614,6 +735,64 @@
         <div class="hero-btn-row">
           <a data-wa-link href="#" class="btn-hero btn-hero-white">Book Appointment on WhatsApp</a>
           <a data-call-link href="tel:+919876543210" class="btn-hero btn-hero-ghost">Call Now · <span data-phone-text>+91 98765 43210</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" class="about-section">
+    <div class="container about-grid reveal">
+      <div class="about-photo">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Cut Master Salon Unisex Studio Interior" />
+        <div class="about-badge">
+          <strong>4.9 ★</strong>
+          <span>2,100+ Google Reviews</span>
+        </div>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">About Us</span>
+        <h2>Cut Master Salon Unisex — Vadodara's Trusted Grooming Studio</h2>
+        <p>
+          Located at SWC Hub on Vasna–Bhayli Main Road, Cut Master Salon Unisex brings together skilled stylists, authentic international haircare products, and a spotless studio ambiance for men, women, and children. Every visit starts with a personal consultation so you leave with a look that feels effortlessly yours.
+        </p>
+        <div class="hero-btn-row">
+          <a data-wa-link href="#" class="btn-hero btn-hero-wa">Book on WhatsApp</a>
+          <a href="#menu" class="btn-hero" style="border:1px solid var(--ink); color:var(--ink);">View Service Menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Cut Master Salon Unisex -->
+  <section id="why-us" class="why-section">
+    <div class="container reveal">
+      <div class="why-head">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2>Why Cut Master Salon Unisex?</h2>
+        <p>Consistent quality, genuine products, and late-evening convenience right in the heart of Bhayli.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-num">01</span>
+          <h3>Authentic Products</h3>
+          <p>Genuine Schwarzkopf &amp; salon-grade formulations for colour, keratin, and scalp health.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num">02</span>
+          <h3>Tailored Consultations</h3>
+          <p>Precision cuts and beard trims customized to your face shape, hair texture, and lifestyle.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num">03</span>
+          <h3>Hygienic Studio</h3>
+          <p>Sanitized tools, fresh towels for every guest, and a relaxing, family-friendly atmosphere.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num">04</span>
+          <h3>Open Till 10:30 PM</h3>
+          <p>Open daily into the late evening with instant WhatsApp booking and zero waiting hassle.</p>
         </div>
       </div>
     </div>
